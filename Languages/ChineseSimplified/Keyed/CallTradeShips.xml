@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <CallTradeShips.ModName>商船呼叫</CallTradeShips.ModName>
+  <CallTradeShips.ModName>Lilly 商船呼叫</CallTradeShips.ModName>
   <CallTradeShips.Call>呼叫轨道商人：{0}</CallTradeShips.Call>
   <CallTradeShips.CallWithCost>呼叫轨道商人：{0}（费用：{1}银币）</CallTradeShips.CallWithCost>
   <CallTradeShips.Cost>每次呼叫费用（银币）</CallTradeShips.Cost>

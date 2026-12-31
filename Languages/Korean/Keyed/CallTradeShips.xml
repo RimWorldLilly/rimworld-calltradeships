@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <CallTradeShips.ModName>상선 호출</CallTradeShips.ModName>
+  <CallTradeShips.ModName>Lilly 상선 호출</CallTradeShips.ModName>
   <CallTradeShips.Call>궤도 상선 부르기: {0}</CallTradeShips.Call>
   <CallTradeShips.CallWithCost>궤도 상선 부르기: {0} (비용: 은 {1}개)</CallTradeShips.CallWithCost>
   <CallTradeShips.Cost>호출 비용 (은)</CallTradeShips.Cost>

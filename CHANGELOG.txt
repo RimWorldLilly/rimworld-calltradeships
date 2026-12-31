@@ -1,5 +1,10 @@
-## 1.4.2
-- Updated the committed RimWorld 1.7 assembly from the successful CI build.
+## 1.4.16
+- Renamed the maintained 1.7 fork to Lilly Call Trade Ships and assigned packageId Lilly.CallTradeShips.
+- Added an About comparison explaining the differences from Kiame Vivacity's original [KV] Call Trade Ships.
+- Corrected the CI checkout to fetch full Git history so commit-based PATCH versions are calculated accurately.
+
+## 1.4.15
+- Updated the committed RimWorld 1.7 assembly from the successful CI build. Corrected the version number previously written by a shallow checkout.
 
 ## 1.4.14
 - Fixed RimWorld 1.7 compilation errors in settings instance assignment and trader arrival letter target selection.

@@ -1,11 +1,13 @@
-# Call Trade Ships - AI Work Guide
+# Lilly Call Trade Ships - AI Work Guide
 
 ## Project identity
 
 - Repository: https://github.com/RimWorldLilly/rimworld-calltradeships
+- Display name: Lilly Call Trade Ships
+- PackageId: Lilly.CallTradeShips
+- Legacy upstream PackageId: calltradeships.kv.rw (intentionally replaced)
 - Original repository: https://github.com/KiameV/rimworld-calltradeships
 - Original author: Kiame Vivacity
-- PackageId: calltradeships.kv.rw
 - Assembly: CallTradeShips.dll
 - Root namespace: CallTradeShips
 - Supported game version: RimWorld 1.7 only
@@ -13,11 +15,11 @@
 
 ## Origin and licensing status
 
-This repository is a fork of Kiame Vivacity's Call Trade Ships. The upstream repository does not contain a LICENSE or NOTICE file, and its license and redistribution permissions are not specified. Do not add a new project-wide license or claim that the original content is GPL-licensed without new evidence. Preserve the original author, source URL, and translator credits.
+This repository is a maintained fork of Kiame Vivacity's [KV] Call Trade Ships. It uses the distinct display name Lilly Call Trade Ships and PackageId Lilly.CallTradeShips. The upstream repository does not contain a LICENSE or NOTICE file, and its license and redistribution permissions are not specified. Do not add a new project-wide license or claim that the original content is GPL-licensed without new evidence. Preserve the original author, source URL, and translator credits. Do not load the original [KV] mod together with this fork because both define the same JobDef and Harmony patch identity.
 
 ## Project structure
 
-- About/About.xml: Mod metadata, supported game version, Harmony dependency, icon resource key, user-facing description, and origin notice.
+- About/About.xml: Mod metadata, supported game version, package identity, Harmony dependency, icon resource key, user-facing description, and origin notice.
 - About/Version.xml: Current mod version and repository identity.
 - Defs/JobDefs/JobDef_CallTradeShips.xml: JobDef for walking to the Comms Console and calling a ship.
 - Source/CallTradeShips.csproj: .NET SDK project and RimWorld 1.7 reference configuration.
@@ -47,10 +49,12 @@ This repository is a fork of Kiame Vivacity's Call Trade Ships. The upstream rep
 - Old saves without a trader selection are initialized to all currently loaded orbital traders once. The initialized flag prevents later UI redraws from overwriting player choices.
 - New trader defs introduced by mods after the initial migration are not silently enabled; users can enable them from the checklist.
 - Do not clear unknown defNames during load. Keeping them allows a trader from a temporarily disabled mod to retain its selected state if that mod is re-enabled.
+- Keep the SettingsController class name and the existing Scribe keys stable when changing the display name or PackageId.
 
 ## Important implementation constraints
 
-- Keep the current packageId and Harmony ID stable.
+- Current PackageId is Lilly.CallTradeShips. The previous upstream PackageId calltradeships.kv.rw is intentionally no longer used.
+- Keep the Harmony ID stable. Do not load the original [KV] mod together with this fork.
 - Use only RimWorld 1.7 APIs. The old FloatMenuMakerMap.AddHumanlikeOrders patch target does not exist in 1.7; use FloatMenuMakerMap.GetOptions.
 - Build references are Assembly-CSharp.dll, UnityStubs.dll, and Harmony 3.0 from RimWorldModBase's dll folder for CI. Do not add UnityEngine.CoreModule.dll.
 - The local project computes its GameRoot relative to Source/CallTradeShips.csproj; Build.bat checks game and Workshop DLL paths relative to the mod root.

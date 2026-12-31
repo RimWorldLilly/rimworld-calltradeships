@@ -1,8 +1,8 @@
-# Call Trade Ships
+# Lilly Call Trade Ships
 
 [한국어](README.ko.md) | [English](README.en.md) | [简体中文](README.zh-CN.md)
 
-Kiame Vivacity의 원작 Call Trade Ships를 기반으로 RimWorld 1.7에 맞게 유지보수한 모드입니다. 전력이 연결된 통신 콘솔에서 은화를 지불하고 원하는 상인을 호출할 수 있습니다.
+Kiame Vivacity의 원작 [KV] Call Trade Ships를 기반으로 RimWorld 1.7에 맞게 유지보수한 모드입니다. 전력이 연결된 통신 콘솔에서 은화를 지불하고 원하는 상인을 호출할 수 있습니다.
 
 ## 기능
 
@@ -13,6 +13,17 @@ Kiame Vivacity의 원작 Call Trade Ships를 기반으로 RimWorld 1.7에 맞게
 - 상인 목록은 출처 모드별로 그룹화됩니다.
 - TraderShips가 설치되어 있으면 착륙 상인 호출을 별도로 켜고 끌 수 있습니다.
 - 선택한 상인의 체크 상태와 호출 비용은 모드 설정에 저장됩니다.
+
+## 원작과의 차이
+
+원작 [KV] Call Trade Ships는 RimWorld 1.2 및 1.3을 대상으로 했습니다. 이 유지보수 버전은 RimWorld 1.7 API로 갱신했으며 다음 기능을 추가·개선했습니다.
+
+- 궤도 상인을 출처 모드별로 구분한 개별 체크 목록으로 관리합니다. 체크된 상인만 호출 메뉴에 표시됩니다.
+- 호출 비용과 상인 선택이 설정 변경 시 저장되도록 개선했습니다.
+- TraderShips 착륙 상인과 궤도 상인 메뉴 표시를 각각 설정할 수 있습니다.
+- 모드 이름과 PackageId를 Lilly 유지보수 버전에 맞게 분리했습니다.
+
+원작 [KV] Call Trade Ships와 이 버전을 동시에 활성화하지 마세요.
 
 ## 사용 방법
 
@@ -25,7 +36,7 @@ Kiame Vivacity의 원작 Call Trade Ships를 기반으로 RimWorld 1.7에 맞게
 
 ## 모드 옵션
 
-Options > Mod Settings > Call Trade Ships에서 설정합니다.
+Options > Mod Settings > Lilly Call Trade Ships에서 설정합니다.
 
 - 호출 비용: 호출 1회에 필요한 은화 수량입니다. 0부터 100,000까지 설정할 수 있습니다.
 - 착륙 상인 호출 사용: TraderShips 모드가 감지된 경우 착륙 상인 메뉴를 표시합니다.
@@ -49,4 +60,4 @@ Options > Mod Settings > Call Trade Ships에서 설정합니다.
 - 원작 저장소에는 LICENSE 또는 NOTICE가 없으므로 원작 라이선스와 재배포 권한은 확인되지 않았습니다. 이 포크는 임의의 라이선스를 선언하지 않으며, 원작자의 권리 고지를 유지합니다.
 - 기존 번역 감사: HawnHan(간체 중국어), isty2e(한국어)
 
-RimWorldLilly는 원작의 1.7 호환성, 설정 저장 및 상인 선택 기능을 유지보수합니다.
+Lilly는 원작의 1.7 호환성, 설정 저장 및 상인 선택 기능을 유지보수합니다.

@@ -1,8 +1,8 @@
-# Call Trade Ships
+# Lilly Call Trade Ships
 
 [한국어](README.ko.md) | [English](README.en.md) | [简体中文](README.zh-CN.md)
 
-This is a RimWorld 1.7-maintained adaptation of Kiame Vivacity's original Call Trade Ships mod. Pay silver at a powered Comms Console to call a selected trader.
+This is a RimWorld 1.7-maintained continuation of Kiame Vivacity's original [KV] Call Trade Ships. Pay silver at a powered Comms Console to call a selected trader.
 
 ## Features
 
@@ -13,6 +13,17 @@ This is a RimWorld 1.7-maintained adaptation of Kiame Vivacity's original Call T
 - Traders are grouped by their source mod.
 - When TraderShips is installed, its landed-trader option can be enabled or disabled separately.
 - The call fee and trader selections are persisted in mod settings.
+
+## Differences from the original
+
+The original [KV] Call Trade Ships targeted RimWorld 1.2 and 1.3. This maintained continuation updates the menu integration for RimWorld 1.7 and adds or improves the following:
+
+- An orbital trader checklist grouped by source mod. Only checked traders appear in the call menu.
+- Improved saving of the call fee and trader selections when settings change.
+- Separate controls for the TraderShips landed-trader and orbital-trader menu options.
+- A separate Lilly display name and PackageId for this maintained version.
+
+Do not enable this mod together with the original [KV] Call Trade Ships.
 
 ## How to use
 
@@ -25,7 +36,7 @@ When there is not enough silver, the menu shows an insufficient-silver message i
 
 ## Mod Settings
 
-Open Options > Mod Settings > Call Trade Ships.
+Open Options > Mod Settings > Lilly Call Trade Ships.
 
 - Silver cost per call: Silver required for one call. The range is 0 to 100,000.
 - Enable the landed trader option: Shows the TraderShips landed-trader option when that mod is detected.
@@ -49,4 +60,4 @@ For existing saves without a saved trader selection, the current orbital traders
 - The original repository has no LICENSE or NOTICE file. Its license and redistribution permissions could not be verified. This fork does not infer or declare a new license and preserves the original attribution.
 - Existing translation credits: HawnHan (Simplified Chinese), isty2e (Korean)
 
-RimWorldLilly maintains the 1.7 adaptation, settings persistence, and trader selection features.
+Lilly maintains the 1.7 adaptation, settings persistence, and trader selection features.

@@ -1,8 +1,8 @@
-# Call Trade Ships
+# Lilly Call Trade Ships
 
 [한국어](README.ko.md) | [English](README.en.md) | [简体中文](README.zh-CN.md)
 
-本模组基于 Kiame Vivacity 原版 Call Trade Ships，并维护为兼容 RimWorld 1.7 的版本。玩家可以在有电力的通讯控制台支付银币并呼叫指定商人。
+本模组基于 Kiame Vivacity 原版 [KV] Call Trade Ships，并维护为兼容 RimWorld 1.7 的版本。玩家可以在有电力的通讯控制台支付银币并呼叫指定商人。
 
 ## 功能
 
@@ -13,6 +13,17 @@
 - 商人按照来源模组分组显示。
 - 安装 TraderShips 时，可以单独启用或禁用着陆商人选项。
 - 呼叫费用和商人选择会保存到模组设置中。
+
+## 与原版的区别
+
+原版 [KV] Call Trade Ships 面向 RimWorld 1.2 和 1.3。本维护版本更新了 RimWorld 1.7 菜单接口，并增加或改进了以下功能：
+
+- 按来源模组分组显示轨道商人勾选列表，只有已勾选的商人才会出现在呼叫菜单中。
+- 改进呼叫费用和商人选择的保存机制，设置更改后会写入设置。
+- 分别控制 TraderShips 着陆商人选项和轨道商人菜单。
+- 为 Lilly 维护版本使用独立的显示名称和 PackageId。
+
+请勿与原版 [KV] Call Trade Ships 同时启用。
 
 ## 使用方法
 
@@ -25,7 +36,7 @@
 
 ## 模组设置
 
-进入 Options > Mod Settings > Call Trade Ships。
+进入 Options > Mod Settings > Lilly Call Trade Ships。
 
 - 每次呼叫费用：每次呼叫需要的银币数量，范围为 0 至 100,000。
 - 启用着陆商人选项：检测到 TraderShips 时显示着陆商人呼叫选项。
@@ -49,4 +60,4 @@
 - 原始仓库中没有 LICENSE 或 NOTICE 文件，因此无法确认原作许可证和再分发权限。本分支不会推测或自行声明新许可证，并保留原作者署名。
 - 原有翻译贡献：HawnHan（简体中文）、isty2e（韩语）
 
-RimWorldLilly 负责维护 1.7 适配、设置保存和商人选择功能。
+Lilly 负责维护 1.7 适配、设置保存和商人选择功能。
