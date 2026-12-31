@@ -9,7 +9,7 @@ namespace CallTradeShips
 {
     public class Settings : ModSettings
     {
-        public static Settings Current { get; private set; }
+        public static Settings Current { get; internal set; }
 
         public int Cost = 500;
         public bool AllowOrbitalTraders_ForTraderShipsMod = true;

@@ -49,7 +49,7 @@ namespace CallTradeShips
                             TradeShip tradeShip = new TradeShip(job.TraderKindDef);
                             twc.Map.passingShipManager.AddShip(tradeShip);
                             tradeShip.GenerateThings();
-                            Find.LetterStack.ReceiveLetter(tradeShip.def.LabelCap, "TraderArrival".Translate(tradeShip.name, tradeShip.def.label, "TraderArrivalNoFaction".Translate()), LetterDefOf.PositiveEvent, null);
+                            Find.LetterStack.ReceiveLetter(tradeShip.def.LabelCap, "TraderArrival".Translate(tradeShip.name, tradeShip.def.label, "TraderArrivalNoFaction".Translate()), LetterDefOf.PositiveEvent, LookTargets.Invalid);
                         }
                     }
                     else if (job.TraderKind == TraderKindEnum.Lander)
