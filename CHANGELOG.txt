@@ -1,3 +1,6 @@
+## 1.4.19
+- Updated the committed RimWorld 1.7 assembly from the successful CI build.
+
 v1.0.0
 
 ----------------------------------------
