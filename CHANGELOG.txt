@@ -1,3 +1,6 @@
+## 1.4.2
+- Updated the committed RimWorld 1.7 assembly from the successful CI build.
+
 ## 1.4.14
 - Fixed RimWorld 1.7 compilation errors in settings instance assignment and trader arrival letter target selection.
 
