@@ -1,3 +1,7 @@
+v1.0.0
+
+----------------------------------------
+
 ## 1.4.16
 - Renamed the maintained 1.7 fork to Lilly Call Trade Ships and assigned packageId Lilly.CallTradeShips.
 - Added an About comparison explaining the differences from Kiame Vivacity's original [KV] Call Trade Ships.

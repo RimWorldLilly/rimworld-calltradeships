@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Lilly Call Trade Ships</name>
   <author>Lilly</author>
@@ -40,7 +40,7 @@ How to use:
 1. Select a powered Comms Console.
 2. Choose a trader from the call menu.
 3. The selected pawn walks to the console, pays the configured fee, and calls the ship.
-4. Configure the fee and each trader's availability in Options > Mod Settings. Set the fee to 0 for free calls.
+4. Configure the fee and each trader's availability in Options &gt; Mod Settings. Set the fee to 0 for free calls.
 
 Differences from the original:
 - Updated the original RimWorld 1.2 and 1.3 implementation for the RimWorld 1.7 float-menu API and Harmony 3.0.
@@ -61,4 +61,4 @@ Original author: Kiame Vivacity
 Original project: https://github.com/KiameV/rimworld-calltradeships
 The original repository contains no LICENSE or NOTICE file, so its license and redistribution permissions are unspecified. No license is inferred or newly declared. Lilly preserves the original attribution and maintains the 1.7 adaptation and added features.
   </description>
-</ModMetaData>
+<modVersion>1.0.0</modVersion></ModMetaData>
