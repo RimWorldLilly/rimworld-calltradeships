@@ -1,0 +1,8 @@
+## 1.4.13
+- Ported the mod metadata and C# project to RimWorld 1.7 and Harmony 3.0 references.
+- Replaced the removed 1.3 float-menu patch target with the RimWorld 1.7 FloatMenuMakerMap.GetOptions hook.
+- Reworked settings persistence so the call fee and trader selections are stored in the ModSettings instance and written when settings change.
+- Added a saved orbital trader checklist, source-mod grouping, and select-all/deselect-all controls.
+- Added a separate setting for the optional TraderShips landed-trader menu.
+- Added RimWorld 1.7 build scripts, CI configuration, user documentation, and the Mod Settings icon.
+- Preserved upstream attribution and recorded that the original repository does not specify a license.

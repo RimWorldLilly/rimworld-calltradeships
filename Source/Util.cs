@@ -1,27 +1,28 @@
-﻿using RimWorld;
+using RimWorld;
 using Verse;
 
 namespace CallTradeShips
 {
- static class Util
+    internal static class Util
     {
         public static bool HasEnoughSilver(Map map, out int found)
         {
             found = 0;
+            int required = Settings.Current.Cost;
 
-            int need = Settings.Cost;
-            if (need == 0)
+            if (required == 0)
                 return true;
 
-            foreach (Thing t in TradeUtility.AllLaunchableThingsForTrade(map))
+            foreach (Thing thing in TradeUtility.AllLaunchableThingsForTrade(map))
             {
-                if (t.def == ThingDefOf.Silver)
+                if (thing.def == ThingDefOf.Silver)
                 {
-                    found += t.stackCount;
-                    if (found >= Settings.Cost)
+                    found += thing.stackCount;
+                    if (found >= required)
                         return true;
                 }
             }
+
             return false;
         }
     }

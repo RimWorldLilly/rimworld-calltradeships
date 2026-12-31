@@ -1,8 +1,17 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<CallTradeShips.ModName>商船传呼</CallTradeShips.ModName>
-	<CallTradeShips.Call>呼叫商船: {0}</CallTradeShips.Call>
-	<CallTradeShips.CallWithCost>呼叫: {0} (费用: {1} 白银)</CallTradeShips.CallWithCost>
-	<CallTradeShips.Cost>费用/次(白银)</CallTradeShips.Cost>
-	<CallTradeShips.NotEnoughSilver>白银不足以传呼商船(单次费用为 {1},现有 {0})</CallTradeShips.NotEnoughSilver>
+  <CallTradeShips.ModName>商船呼叫</CallTradeShips.ModName>
+  <CallTradeShips.Call>呼叫轨道商人：{0}</CallTradeShips.Call>
+  <CallTradeShips.CallWithCost>呼叫轨道商人：{0}（费用：{1}银币）</CallTradeShips.CallWithCost>
+  <CallTradeShips.Cost>每次呼叫费用（银币）</CallTradeShips.Cost>
+  <CallTradeShips.NotEnoughSilver>银币不足，无法呼叫商船（现有 {0}，需要 {1}）</CallTradeShips.NotEnoughSilver>
+  <CallTradeShips.Traders>可呼叫的轨道商人</CallTradeShips.Traders>
+  <CallTradeShips.SelectAll>全选</CallTradeShips.SelectAll>
+  <CallTradeShips.DeselectAll>全部取消</CallTradeShips.DeselectAll>
+  <CallTradeShips.SelectedCount>已启用：{0} / {1}</CallTradeShips.SelectedCount>
+  <CallTradeShips.NoOrbitalTraders>未找到可呼叫的轨道商人定义。</CallTradeShips.NoOrbitalTraders>
+  <CallTradeShips.EnableTraderShipsLander>启用着陆商人呼叫选项</CallTradeShips.EnableTraderShipsLander>
+  <CallTradeShips.AllowOrbitalTraders>启用 TraderShips 时仍显示轨道商人</CallTradeShips.AllowOrbitalTraders>
+  <CallTradeShips.CallTraderShip>呼叫商人着陆</CallTradeShips.CallTraderShip>
+  <CallTradeShips.CallTraderShipCost>呼叫商人着陆（费用：{0}银币）</CallTradeShips.CallTraderShipCost>
 </LanguageData>

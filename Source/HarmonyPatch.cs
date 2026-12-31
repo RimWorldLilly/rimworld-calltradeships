@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -10,7 +10,7 @@ using static CallTradeShips.Job_CallTradeShip;
 namespace CallTradeShips
 {
     [StaticConstructorOnStartup]
-    class Main
+    internal static class Main
     {
         static Main()
         {
@@ -19,80 +19,87 @@ namespace CallTradeShips
         }
     }
 
-    [HarmonyPatch(typeof(FloatMenuMakerMap), "AddHumanlikeOrders")]
-    static class Patch_FloatMenuMakerMap_AddHumanlikeOrders
+    [HarmonyPatch(typeof(FloatMenuMakerMap), nameof(FloatMenuMakerMap.GetOptions))]
+    internal static class Patch_FloatMenuMakerMap_GetOptions
     {
-        private static readonly List<TraderKindDef> orbitalTraders = new List<TraderKindDef>();
         private static readonly JobDef callTradeShip = DefDatabase<JobDef>.GetNamed("CallTradeShip", true);
 
         [HarmonyPriority(Priority.Last)]
-        static void Postfix(Vector3 clickPos, Pawn pawn, List<FloatMenuOption> opts)
+        private static void Postfix(List<Pawn> selectedPawns, Vector3 clickPos, ref List<FloatMenuOption> __result)
         {
-            foreach (Thing t in IntVec3.FromVector3(clickPos).GetThingList(pawn.Map))
+            Settings settings = Settings.Current;
+            if (settings == null || __result == null || selectedPawns == null || selectedPawns.Count != 1)
+                return;
+
+            if (settings.EnsureTraderSelectionInitialized())
+                settings.Mod?.WriteSettings();
+
+            Pawn pawn = selectedPawns[0];
+            Map map = pawn == null ? null : pawn.Map;
+            if (map == null)
+                return;
+
+            IntVec3 clickedCell = IntVec3.FromVector3(clickPos);
+            if (!clickedCell.InBounds(map))
+                return;
+
+            foreach (Thing thing in clickedCell.GetThingList(map))
             {
-                if (t is Building_CommsConsole)
+                if (thing is Building_CommsConsole)
                 {
-                    addOptions(pawn, t, opts);
+                    AddOptions(pawn, thing, __result);
                     break;
                 }
             }
         }
 
-        static void addOptions(Pawn pawn, Thing commsConsole, List<FloatMenuOption> opts)
+        private static void AddOptions(Pawn pawn, Thing commsConsole, List<FloatMenuOption> options)
         {
-            if (orbitalTraders.Count == 0)
-            {
-                foreach (var d in DefDatabase<TraderKindDef>.AllDefsListForReading)
-                {
-                    if (d.orbital)
-                        orbitalTraders.Add(d);
-                }
-                orbitalTraders.Sort(delegate (TraderKindDef d1, TraderKindDef d2)
-                {
-                    return d1.label.CompareTo(d2.label);
-                });
-            }
-
+            Settings settings = Settings.Current;
             if (!Util.HasEnoughSilver(commsConsole.Map, out int found))
             {
-                opts.Add(new FloatMenuOption("CallTradeShips.NotEnoughSilver".Translate(found, Settings.Cost), null));
+                options.Add(new FloatMenuOption("CallTradeShips.NotEnoughSilver".Translate(found, settings.Cost), null));
                 return;
             }
 
-            if (Settings.IsUsingTraderShipsMod())
+            bool traderShipsInstalled = Settings.IsUsingTraderShipsMod();
+            if (traderShipsInstalled && settings.EnableTraderShipsLander)
             {
-                opts.Add(new FloatMenuOption(GetTraderShipsMenuLabel(), delegate ()
+                options.Add(new FloatMenuOption(GetTraderShipsMenuLabel(settings), delegate
                 {
                     Job job = new Job_CallTradeShip(callTradeShip, commsConsole, null, TraderKindEnum.Lander);
                     pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, true);
                 }, MenuOptionPriority.Low));
-
-                if (!Settings.AllowOrbitalTraders_ForTraderShipsMod)
-                    return;
             }
 
-            foreach (var d in orbitalTraders)
+            if (traderShipsInstalled && !settings.AllowOrbitalTraders_ForTraderShipsMod)
+                return;
+
+            foreach (TraderKindDef trader in Settings.GetOrbitalTraderDefs())
             {
-                opts.Add(new FloatMenuOption(GetMenuLabel(d), delegate ()
+                if (!settings.IsTraderEnabled(trader))
+                    continue;
+
+                options.Add(new FloatMenuOption(GetMenuLabel(trader, settings), delegate
                 {
-                    Job job = new Job_CallTradeShip(callTradeShip, commsConsole, d, TraderKindEnum.Orbital);
+                    Job job = new Job_CallTradeShip(callTradeShip, commsConsole, trader, TraderKindEnum.Orbital);
                     pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc, true);
                 }, MenuOptionPriority.Low));
             }
         }
 
-        static string GetTraderShipsMenuLabel()
+        private static string GetTraderShipsMenuLabel(Settings settings)
         {
-            if (Settings.Cost > 0)
-                return "CallTradeShips.CallTraderShipCost".Translate(Settings.Cost);
+            if (settings.Cost > 0)
+                return "CallTradeShips.CallTraderShipCost".Translate(settings.Cost);
             return "CallTradeShips.CallTraderShip".Translate();
         }
 
-        static string GetMenuLabel(TraderKindDef d)
+        private static string GetMenuLabel(TraderKindDef trader, Settings settings)
         {
-            if (Settings.Cost > 0)
-                return "CallTradeShips.CallWithCost".Translate(d.LabelCap, Settings.Cost);
-            return "CallTradeShips.Call".Translate(d.LabelCap);
+            if (settings.Cost > 0)
+                return "CallTradeShips.CallWithCost".Translate(trader.LabelCap, settings.Cost);
+            return "CallTradeShips.Call".Translate(trader.LabelCap);
         }
     }
 }

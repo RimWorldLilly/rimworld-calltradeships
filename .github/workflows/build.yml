@@ -1,0 +1,75 @@
+name: Build RimWorld 1.7 mod
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calltradeships-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out mod
+        uses: actions/checkout@v4
+
+      - name: Set up .NET SDK 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check out RimWorld reference assemblies
+        uses: actions/checkout@v4
+        with:
+          repository: RimWorldLilly/RimWorldModBase
+          path: _modbase
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $referenceRoot = Join-Path $env:GITHUB_WORKSPACE "_modbase/dll"
+          dotnet build "Source/CallTradeShips.csproj" --configuration Release --nologo "-p:GameRoot=$referenceRoot" "-p:HarmonyPath=$(Join-Path $referenceRoot '0Harmony.dll')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          if (!(Test-Path "Assemblies/CallTradeShips.dll")) {
+            throw "Build completed without producing Assemblies/CallTradeShips.dll"
+          }
+
+      - name: Commit generated assembly and update commit-based version
+        shell: pwsh
+        run: |
+          git add -- "Assemblies/CallTradeShips.dll"
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "The generated assembly is unchanged."
+            exit 0
+          }
+
+          $versionPath = "About/Version.xml"
+          $versionXml = Get-Content $versionPath -Raw
+          $versionMatch = [regex]::Match($versionXml, '<overrideVersion>(\d+)\.(\d+)\.\d+</overrideVersion>')
+          if (!$versionMatch.Success) {
+            throw "Could not read the MAJOR.MINOR.PATCH version from About/Version.xml"
+          }
+
+          $nextPatch = [int](git rev-list --count HEAD) + 1
+          $newVersion = "$($versionMatch.Groups[1].Value).$($versionMatch.Groups[2].Value).$nextPatch"
+          $versionXml = [regex]::Replace($versionXml, '<overrideVersion>\d+\.\d+\.\d+</overrideVersion>', "<overrideVersion>$newVersion</overrideVersion>")
+          [System.IO.File]::WriteAllText($versionPath, $versionXml, [System.Text.UTF8Encoding]::new($false))
+
+          $changeLogPath = "CHANGELOG.txt"
+          $changeLog = "## $newVersion`n- Updated the committed RimWorld 1.7 assembly from the successful CI build.`n`n" + (Get-Content $changeLogPath -Raw)
+          [System.IO.File]::WriteAllText($changeLogPath, $changeLog, [System.Text.UTF8Encoding]::new($false))
+
+          git add -- $versionPath $changeLogPath
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build Call Trade Ships 1.7 assembly [skip ci]"
+          git push origin "HEAD:$env:GITHUB_REF_NAME"

@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using Verse;
@@ -40,7 +40,7 @@ namespace CallTradeShips
                         Log.Warning("Not enough silver");
                         return;
                     }
-                    TradeUtility.LaunchSilver(twc.Map, Settings.Cost);
+                    TradeUtility.LaunchSilver(twc.Map, Settings.Current.Cost);
 
                     if (job.TraderKind == TraderKindEnum.Orbital)
                     {

@@ -1,14 +1,17 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <CallTradeShips.ModName>Call Trade Ships</CallTradeShips.ModName>
+  <CallTradeShips.ModName>상선 호출</CallTradeShips.ModName>
   <CallTradeShips.Call>궤도 상선 부르기: {0}</CallTradeShips.Call>
   <CallTradeShips.CallWithCost>궤도 상선 부르기: {0} (비용: 은 {1}개)</CallTradeShips.CallWithCost>
-  <CallTradeShips.Cost>비용</CallTradeShips.Cost>
-  <CallTradeShips.NotEnoughSilver>상선을 부를 은이 부족함 ({1}이 필요하나 {0}밖에 없음)</CallTradeShips.NotEnoughSilver>
-
-  <!-- For TraderShips mod - https://github.com/AUTOMATIC1111/TraderShips -->
-  <CallTradeShips.AllowOrbitalTraders>궤도 상선 허용</CallTradeShips.AllowOrbitalTraders>
+  <CallTradeShips.Cost>호출 비용 (은)</CallTradeShips.Cost>
+  <CallTradeShips.NotEnoughSilver>상선을 부를 은이 부족함 ({0}개 보유, {1}개 필요)</CallTradeShips.NotEnoughSilver>
+  <CallTradeShips.Traders>호출 대상 궤도 상인</CallTradeShips.Traders>
+  <CallTradeShips.SelectAll>모두 선택</CallTradeShips.SelectAll>
+  <CallTradeShips.DeselectAll>모두 해제</CallTradeShips.DeselectAll>
+  <CallTradeShips.SelectedCount>활성화: {0} / {1}</CallTradeShips.SelectedCount>
+  <CallTradeShips.NoOrbitalTraders>호출 가능한 궤도 상인 Def가 없습니다.</CallTradeShips.NoOrbitalTraders>
+  <CallTradeShips.EnableTraderShipsLander>착륙 상인 호출 사용</CallTradeShips.EnableTraderShipsLander>
+  <CallTradeShips.AllowOrbitalTraders>TraderShips 사용 시 궤도 상인도 표시</CallTradeShips.AllowOrbitalTraders>
   <CallTradeShips.CallTraderShip>착륙하도록 상선 부르기</CallTradeShips.CallTraderShip>
   <CallTradeShips.CallTraderShipCost>착륙하도록 상선 부르기 (비용: 은 {0}개)</CallTradeShips.CallTraderShipCost>
-
 </LanguageData>

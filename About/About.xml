@@ -1,26 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-	<name>[KV] Call Trade Ships</name>
-	<author>Kiame Vivacity</author>
-	<url>https://ludeon.com/forums/index.php?topic=54006.0</url>
-	    <supportedVersions>
-        <li>1.2</li>
-        <li>1.3</li>
-    </supportedVersions>
-	<packageId>calltradeships.kv.rw</packageId>
-	<description>
-Call for trade ships for a price from a Comms Console. The price can be adjusted in the mod's settings.
-	
-Thanks translators:
-- HawnHan - Simplified Chinese
-- isty2e - Korean
-</description>
-<modDependencies>
+  <name>[KV] Call Trade Ships</name>
+  <author>Kiame Vivacity</author>
+  <url>https://github.com/RimWorldLilly/rimworld-calltradeships</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <packageId>calltradeships.kv.rw</packageId>
+  <modIconPath>Lilly_64</modIconPath>
+  <modDependencies>
     <li>
-        <packageId>brrainz.harmony</packageId>
-        <displayName>Harmony</displayName>
-        <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-        <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
     </li>
-</modDependencies>
+  </modDependencies>
+  <description>
+[한국어]
+통신 콘솔에서 은화를 지불하고 선택한 궤도 상인을 호출합니다.
+
+사용 방법:
+1. 전력이 연결된 통신 콘솔을 클릭합니다.
+2. 호출 메뉴에서 원하는 상인을 선택합니다.
+3. 폰이 통신 콘솔로 이동해 호출 비용을 지불하고 상선을 호출합니다.
+4. Options의 Mod Settings에서 호출 비용과 호출할 상인을 설정할 수 있습니다. 비용을 0으로 설정하면 무료로 호출합니다.
+
+TraderShips 모드가 설치되어 있으면 착륙 상인 호출도 선택적으로 사용할 수 있습니다. 궤도 상인별 체크 상태는 개별적으로 저장됩니다.
+
+[English]
+Pay silver at a Comms Console to call a selected orbital trader.
+
+How to use:
+1. Select a powered Comms Console.
+2. Choose a trader from the call menu.
+3. The selected pawn walks to the console, pays the configured fee, and calls the ship.
+4. Configure the fee and enabled traders in Options > Mod Settings. Set the fee to 0 for free calls.
+
+When TraderShips is installed, its landed-trader option can also be enabled. Each orbital trader selection is saved separately.
+
+[원작 및 권리 정보]
+원작자: Kiame Vivacity
+원본 프로젝트: https://github.com/KiameV/rimworld-calltradeships
+원작 저장소에는 LICENSE 또는 NOTICE 파일이 없어 원작 라이선스와 재배포 권한이 지정되어 있지 않습니다. 라이선스를 추정하거나 새로 선언하지 않았습니다. RimWorldLilly는 원작을 기반으로 1.7 호환성 및 설정 기능을 유지보수합니다.
+
+[Origin and rights]
+Original author: Kiame Vivacity
+Original project: https://github.com/KiameV/rimworld-calltradeships
+The original repository contains no LICENSE or NOTICE file, so its license and redistribution permissions are unspecified. No license is inferred or newly declared. RimWorldLilly maintains the 1.7 adaptation and settings improvements.
+  </description>
 </ModMetaData>
