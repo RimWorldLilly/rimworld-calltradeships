@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModSyncNinjaData>
   <ModName>Lilly Call Trade Ships</ModName>
-  <Version>1.4.16</Version>
+  <Version>1.4.20</Version>
   <SaveBreaking>False</SaveBreaking>
   <Host name="Github">
     <Owner>RimWorldLilly</Owner>
