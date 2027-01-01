@@ -1,3 +1,7 @@
+v1.4.20
+
+----------------------------------------
+
 ## 1.4.20
 - Removed the obsolete packages.config containing a legacy Harmony 2.1.0 NuGet reference; the SDK project uses the RimWorld 1.7 Harmony 3.0 DLL directly.
 - Synchronized mod version metadata with the default-branch commit count.
